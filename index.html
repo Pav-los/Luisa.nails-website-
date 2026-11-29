@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louisa Magdalinidou · Nails & Makeup · Agios Dometios, Nicosia</title>
+<meta name="description" content="Gel, acrylic, shellac nails and makeup in Agios Dometios, Nicosia. Book online.">
+<style>
+:root{--bg:#fbf6f3;--card:#fff;--ink:#2b2326;--muted:#7a6a6f;--accent:#c98a9a;--accent2:#a9667a;--line:#eddfe0}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1618;--card:#271f22;--ink:#f6eceb;--muted:#b9a7ab;--accent:#d79aab;--accent2:#e8b4c2;--line:#3a2d31}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;margin:0 0 .5rem}
+a{color:var(--accent2)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem}
+header b{font-family:Georgia,serif;font-size:1.1rem}
+.lang button{border:1px solid var(--line);background:none;color:var(--ink);padding:.25rem .55rem;border-radius:99px;cursor:pointer;font-size:.85rem}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{max-width:960px;margin:auto;padding:2.5rem 1rem}
+.hero{text-align:center;padding-top:3.5rem}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem)}
+.hero p{color:var(--muted);max-width:30rem;margin:.5rem auto 1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:.8rem 1.6rem;border-radius:99px;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--accent2)}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.card h3{margin:0 0 .2rem;font-family:Georgia,serif;font-weight:500}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.gal{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gal div{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#f1d9de,#e7c3cc);overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+form{display:grid;gap:.8rem;max-width:480px;margin:auto}
+label{display:grid;gap:.25rem;font-size:.9rem;color:var(--muted)}
+input,select,textarea{font:inherit;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.slots{display:flex;flex-wrap:wrap;gap:.4rem}
+.slots button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.5rem .8rem;border-radius:10px;cursor:pointer}
+.slots button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+#msg{text-align:center;min-height:1.5rem}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><b>Louisa M.</b>
+<div class="lang"><button data-l="en" class="on">EN</button> <button data-l="el">ΕΛ</button> <button data-l="ru">РУ</button></div></header>
+
+<section class="hero">
+<h1 data-i="h1">Nails & makeup, made with care</h1>
+<p data-i="sub">Gel, acrylic, shellac and makeup in Agios Dometios, Nicosia.</p>
+<a class="btn" href="#book" data-i="cta">Book appointment</a>
+</section>
+
+<section id="services">
+<h2 data-i="sv">Services</h2>
+<div class="grid">
+<div class="card"><h3 data-i="s1">Gel nails</h3><p data-i="s1d">Natural, glossy, long-lasting.</p></div>
+<div class="card"><h3 data-i="s2">Acrylic nails</h3><p data-i="s2d">Extensions, shapes and nail art.</p></div>
+<div class="card"><h3 data-i="s3">Shellac</h3><p data-i="s3d">Classic colour with a smooth finish.</p></div>
+<div class="card"><h3 data-i="s4">Makeup</h3><p data-i="s4d">Day, evening and special occasions.</p></div>
+</div></section>
+
+<section id="work">
+<h2 data-i="wk">My work</h2>
+<!-- Put your photos in an "img" folder named work1.jpg ... work8.jpg -->
+<div class="gal" id="gal"></div>
+</section>
+
+<section id="book">
+<h2 style="text-align:center" data-i="bk">Book online</h2>
+<form id="f">
+<label><span data-i="fs">Service</span>
+<select name="service" required>
+<option value="Gel" data-i="s1">Gel nails</option><option value="Acrylic" data-i="s2">Acrylic nails</option>
+<option value="Shellac" data-i="s3">Shellac</option><option value="Makeup" data-i="s4">Makeup</option></select></label>
+<label><span data-i="fd">Date</span><input type="date" name="date" id="date" required></label>
+<div><span style="font-size:.9rem;color:var(--muted)" data-i="ft">Time</span><div class="slots" id="slots"></div></div>
+<label><span data-i="fn">Name</span><input name="name" required autocomplete="name"></label>
+<label><span data-i="fp">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+<label><span data-i="fm">Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<button class="btn" type="submit" data-i="sb">Request appointment</button>
+<div id="msg"></div>
+</form></section>
+
+<section style="text-align:center">
+<h2 data-i="lc">Find me</h2>
+<p>📍 Agios Dometios, Nicosia<br>
+<a href="https://instagram.com/nails.by.louisaa" target="_blank" rel="noopener">@nails.by.louisaa</a></p>
+</section>
+<footer>© Louisa Magdalinidou</footer>
+
+<script>
+/* 1) Paste your Google Apps Script web-app URL here (see Code.gs) */
+const API = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+const HOURS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+const T = {
+en:{h1:"Nails & makeup, made with care",sub:"Gel, acrylic, shellac and makeup in Agios Dometios, Nicosia.",cta:"Book appointment",sv:"Services",s1:"Gel nails",s1d:"Natural, glossy, long-lasting.",s2:"Acrylic nails",s2d:"Extensions, shapes and nail art.",s3:"Shellac",s3d:"Classic colour with a smooth finish.",s4:"Makeup",s4d:"Day, evening and special occasions.",wk:"My work",bk:"Book online",fs:"Service",fd:"Date",ft:"Time",fn:"Name",fp:"Phone",fm:"Notes (optional)",sb:"Request appointment",lc:"Find me",pick:"Please choose a date and time.",ok:"Thank you! Your appointment is booked. See you soon!",err:"Something went wrong. Please message me on Instagram.",taken:"That time was just taken, please pick another.",setup:"Booking is not connected yet."},
+el:{h1:"Νύχια & μακιγιάζ με φροντίδα",sub:"Gel, ακρυλικά, shellac και μακιγιάζ στον Άγιο Δομέτιο, Λευκωσία.",cta:"Κλείστε ραντεβού",sv:"Υπηρεσίες",s1:"Νύχια gel",s1d:"Φυσικό, γυαλιστερό, μακράς διάρκειας.",s2:"Ακρυλικά νύχια",s2d:"Επεκτάσεις, σχήματα και nail art.",s3:"Shellac",s3d:"Κλασικό χρώμα με λείο αποτέλεσμα.",s4:"Μακιγιάζ",s4d:"Ημέρας, βραδινό και ειδικές περιστάσεις.",wk:"Η δουλειά μου",bk:"Ραντεβού online",fs:"Υπηρεσία",fd:"Ημερομηνία",ft:"Ώρα",fn:"Όνομα",fp:"Τηλέφωνο",fm:"Σχόλια (προαιρετικό)",sb:"Αίτημα ραντεβού",lc:"Πού θα με βρείτε",pick:"Επιλέξτε ημερομηνία και ώρα.",ok:"Ευχαριστώ! Το ραντεβού σας κλείστηκε. Τα λέμε σύντομα!",err:"Κάτι πήγε στραβά. Στείλτε μου μήνυμα στο Instagram.",taken:"Η ώρα μόλις κλείστηκε, επιλέξτε άλλη.",setup:"Οι κρατήσεις δεν έχουν συνδεθεί ακόμη."},
+ru:{h1:"Ногти и макияж с заботой",sub:"Гель, акрил, шеллак и макияж в Агиос Диметриос, Никосия.",cta:"Записаться",sv:"Услуги",s1:"Гель-ногти",s1d:"Натурально, глянец, надолго.",s2:"Акриловые ногти",s2d:"Наращивание, формы и дизайн.",s3:"Шеллак",s3d:"Классический цвет, гладкое покрытие.",s4:"Макияж",s4d:"Дневной, вечерний и для особых случаев.",wk:"Мои работы",bk:"Онлайн-запись",fs:"Услуга",fd:"Дата",ft:"Время",fn:"Имя",fp:"Телефон",fm:"Комментарий (необязательно)",sb:"Записаться",lc:"Где меня найти",pick:"Выберите дату и время.",ok:"Спасибо! Вы записаны. До встречи!",err:"Что-то пошло не так. Напишите мне в Instagram.",taken:"Это время только что заняли, выберите другое.",setup:"Запись ещё не подключена."}};
+let L = localStorage.getItem("l") || (navigator.language||"en").slice(0,2);
+if(!T[L]) L="en";
+let time="";
+const $=s=>document.querySelector(s);
+function setLang(l){L=l;try{localStorage.setItem("l",l)}catch(e){}
+document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+// gallery: hides slots whose image is missing
+const gal=$("#gal");
+for(let i=1;i<=8;i++){const d=document.createElement("div"),im=new Image();
+im.src="img/work"+i+".jpg";im.alt="Nail and makeup work "+i;im.loading="lazy";
+im.onload=()=>d.appendChild(im);im.onerror=()=>d.remove();gal.appendChild(d);}
+
+// dates: tomorrow onward
+const dt=$("#date"),d0=new Date();d0.setDate(d0.getDate()+1);
+dt.min=d0.toISOString().slice(0,10);
+
+async function drawSlots(){
+const box=$("#slots");box.textContent="";time="";let busy=[];
+if(dt.value&&API.startsWith("http")){try{const r=await fetch(API+"?date="+dt.value);busy=(await r.json()).busy||[];}catch(e){}}
+HOURS.forEach(h=>{const b=document.createElement("button");b.type="button";b.textContent=h;b.disabled=busy.includes(h);
+b.onclick=()=>{time=h;box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};box.appendChild(b);});}
+dt.onchange=drawSlots;
+
+$("#f").onsubmit=async e=>{e.preventDefault();const m=$("#msg"),f=new FormData(e.target);
+if(!time){m.textContent=T[L].pick;return}
+if(!API.startsWith("http")){m.textContent=T[L].setup;return}
+const body={service:f.get("service"),date:f.get("date"),time,name:f.get("name"),phone:f.get("phone"),notes:f.get("notes"),website:f.get("website"),lang:L};
+try{await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});
+m.textContent=T[L].ok;e.target.reset();drawSlots();}catch(x){m.textContent=T[L].err}};
+setLang(L);drawSlots();
+</script>
+</body>
+</html>
